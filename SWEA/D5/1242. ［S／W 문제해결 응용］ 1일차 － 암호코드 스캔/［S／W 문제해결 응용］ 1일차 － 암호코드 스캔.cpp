@@ -23,9 +23,9 @@ int code[10][4] = {
 int CheckCode(int c1, int c2, int c3) {
 
 	for (int n = 0; n < 10; n++) {
-		if (code[n][1] == c3 &&
+		if (code[n][1] == c1 &&
 			code[n][2] == c2 &&
-			code[n][3] == c1) {
+			code[n][3] == c3) {
 
 			return n;
 		}
@@ -69,7 +69,7 @@ int main() {
 		for (int row = 0; row < N; row++) {
 			string binary, input;
 
-			cin >> input;
+			cin >> input; 
 			binary.reserve(M * 4); //재할당 방지
 
 			for (const auto& ascii : input) {
@@ -93,9 +93,9 @@ int main() {
 
 				for (int i =  7; i >= 0; i--) {
 					//숫자도 뒤에서 부터 저장
-					int c1 = CountBinaryToCode(binary, rightToLeft, '1');
-					int c2 = CountBinaryToCode(binary, rightToLeft, '0');
 					int c3 = CountBinaryToCode(binary, rightToLeft, '1');
+					int c2 = CountBinaryToCode(binary, rightToLeft, '0');
+					int c1 = CountBinaryToCode(binary, rightToLeft, '1');
 
 					int ratio = min({ c1, c2, c3 }); //가장 작은값이 1로 처리 될거니까
 
